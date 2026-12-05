@@ -1,0 +1,7 @@
+chalao i = 1 se 5 {
+  manlo row = ""
+  chalao j = 1 se i {
+    row = row + "*"
+  }
+  boldo(row)
+}

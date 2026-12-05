@@ -1,0 +1,5 @@
+chalao i = 1 se 3 {
+  chalao j = 1 se 3 {
+    boldo(i * j)
+  }
+}

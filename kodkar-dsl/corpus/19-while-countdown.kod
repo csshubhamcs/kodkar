@@ -1,0 +1,5 @@
+manlo n = 5
+jabtak (n > 0) {
+  boldo(n)
+  n = n - 1
+}

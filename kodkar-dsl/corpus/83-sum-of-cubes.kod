@@ -1,0 +1,9 @@
+kaam sumCube(n) {
+  manlo s = 0
+  chalao i = 1 se n {
+    s = s + i * i * i
+  }
+  wapas s
+}
+boldo(sumCube(3))
+boldo(sumCube(5))

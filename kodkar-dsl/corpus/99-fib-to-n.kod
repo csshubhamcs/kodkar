@@ -1,0 +1,9 @@
+manlo a = 0
+manlo b = 1
+manlo limit = 50
+jabtak (a < limit) {
+  boldo(a)
+  manlo t = a + b
+  a = b
+  b = t
+}

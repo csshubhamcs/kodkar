@@ -1,0 +1,3 @@
+boldo(num("5") + num("3"))
+boldo(num("10") * num("4"))
+boldo(num("100") - num("25"))

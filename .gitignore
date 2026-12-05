@@ -1,0 +1,51 @@
+# --- JVM / Gradle ---
+.gradle/
+build/
+bin/
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.log
+hs_err_pid*
+
+# --- Xtext generated sources (regenerated from Kodkar.xtext on every build) ---
+kodkar-dsl/src-gen/
+kodkar-dsl/model/
+xtend-gen/
+.xtext-gen/
+*.antlr-generator-*.jar
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# NOTE: kodkar-ui/lib/generated/ is intentionally COMMITTED. The frontend Docker
+# build context excludes kodkar-dsl/, so sync-lang-config.mjs falls back to this
+# copy. Ignoring it would break the image build.
+
+# --- Editors ---
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# --- Local overrides / secrets ---
+.env
+.env.local
+kodkar-ui/.env*.local
+docker-compose.override.yml
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Tooling scratch ---
+.idea/
+
+# --- Documentation (kept local, not shipped) ---
+# docs/guide.html and the 13-chapter companion under docs/learn/ both stay on
+# the author's machine. README.md is the only documentation in the repository.
+docs/

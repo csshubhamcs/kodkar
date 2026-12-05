@@ -1,0 +1,6 @@
+manlo x = khali
+yadi (x == khali) {
+  boldo("empty")
+} anyatha {
+  boldo("has value")
+}

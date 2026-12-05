@@ -1,0 +1,57 @@
+module com.kodkar.GenerateKodkar
+
+import org.eclipse.xtext.xtext.generator.*
+import org.eclipse.xtext.xtext.generator.model.project.*
+
+var rootPath = ".."
+
+Workflow {
+    component = XtextGenerator {
+        configuration = {
+            project = StandardProjectConfig {
+                baseName = "com.kodkar"
+                rootPath = rootPath
+                runtime = {
+                    enabled = true
+                    root = "."
+                }
+                genericIde = {
+                    enabled = true
+                    root = "."
+                }
+            }
+            code = {
+                encoding = "UTF-8"
+                lineDelimiter = "\n"
+                preferXtendStubs = false
+            }
+        }
+        language = StandardLanguage {
+            name = "com.kodkar.Kodkar"
+            fileExtensions = "kod"
+            referencedResource = "platform:/resource/org.eclipse.xtext.common.types/model/JavaVMTypes.genmodel"
+
+            parserGenerator = {
+                options = {
+                    backtrack = true
+                }
+            }
+            serializer = {
+                generateStub = false
+            }
+            validator = {
+                // NamesAreUniqueValidator removed: grammar lets `manlo x = ...` and
+                // `x = ...` both produce VariableDecl — that default check flags
+                // legitimate reassignment as duplicate. KodkarValidator uses
+                // NodeModelUtils to detect true `manlo` redeclaration instead.
+            }
+            generator = {
+                generateStub = true
+            }
+            // junitSupport intentionally omitted: no test project is enabled in
+            // StandardProjectConfig above, so the fragment generates nothing.
+            // (It also pinned junitVersion = "5", which Xtext 2.43+ no longer
+            // accepts -- JUnitVersion now offers only 4 and 6.)
+        }
+    }
+}

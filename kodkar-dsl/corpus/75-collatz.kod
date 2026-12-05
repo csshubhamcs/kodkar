@@ -1,0 +1,15 @@
+kaam collatzSteps(n) {
+  manlo steps = 0
+  jabtak (n > 1) {
+    yadi (n % 2 == 0) {
+      n = n / 2
+    } anyatha {
+      n = 3 * n + 1
+    }
+    steps = steps + 1
+  }
+  wapas steps
+}
+boldo(collatzSteps(6))
+boldo(collatzSteps(27))
+boldo(collatzSteps(1))

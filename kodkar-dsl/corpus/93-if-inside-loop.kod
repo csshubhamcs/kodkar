@@ -1,0 +1,5 @@
+chalao i = 1 se 10 {
+  yadi (i > 5) {
+    boldo(i)
+  }
+}

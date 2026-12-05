@@ -1,0 +1,6 @@
+manlo ans = pucho("password: ")
+yadi (ans == "secret") {
+  boldo("welcome")
+} anyatha {
+  boldo("galat")
+}

@@ -1,0 +1,10 @@
+manlo age = num(pucho("Aapki umar? "))
+yadi (age < 13) {
+  boldo("Bachcha")
+} nahito (age < 20) {
+  boldo("Teenager")
+} nahito (age < 60) {
+  boldo("Adult")
+} anyatha {
+  boldo("Senior")
+}

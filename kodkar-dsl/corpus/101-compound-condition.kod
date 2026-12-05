@@ -1,0 +1,5 @@
+chalao i = 1 se 20 {
+  yadi (i % 2 == 0 && i % 3 == 0) {
+    boldo(i)
+  }
+}

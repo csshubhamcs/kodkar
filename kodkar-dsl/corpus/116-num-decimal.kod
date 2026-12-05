@@ -1,0 +1,3 @@
+boldo(num("3.14"))
+boldo(num("2.5") + num("1.5"))
+boldo(num("10.0"))

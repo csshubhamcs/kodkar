@@ -1,0 +1,2 @@
+manlo naam = pucho("Naam kya hai? ")
+boldo("Namaste " + naam)

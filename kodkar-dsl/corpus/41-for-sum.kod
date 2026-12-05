@@ -1,0 +1,5 @@
+manlo total = 0
+chalao i = 1 se 10 {
+  total = total + i
+}
+boldo(total)

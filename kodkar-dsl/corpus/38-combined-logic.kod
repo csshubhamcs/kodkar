@@ -1,0 +1,7 @@
+manlo age = 25
+manlo has_id = sach
+yadi (age >= 18 && has_id) {
+  boldo("allowed")
+} anyatha {
+  boldo("denied")
+}

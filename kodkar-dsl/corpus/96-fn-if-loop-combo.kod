@@ -1,0 +1,12 @@
+kaam classify(n) {
+  yadi (n > 0) {
+    wapas "pos"
+  }
+  yadi (n < 0) {
+    wapas "neg"
+  }
+  wapas "zero"
+}
+chalao i = -2 se 2 {
+  boldo(classify(i))
+}

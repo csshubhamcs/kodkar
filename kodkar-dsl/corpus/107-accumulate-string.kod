@@ -1,0 +1,5 @@
+manlo out = ""
+chalao i = 1 se 5 {
+  out = out + i
+}
+boldo(out)

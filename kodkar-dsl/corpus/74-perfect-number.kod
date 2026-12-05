@@ -1,0 +1,13 @@
+kaam isPerfect(n) {
+  manlo s = 0
+  chalao i = 1 jabtak i < n {
+    yadi (n % i == 0) {
+      s = s + i
+    }
+  }
+  wapas s == n
+}
+boldo(isPerfect(6))
+boldo(isPerfect(10))
+boldo(isPerfect(28))
+boldo(isPerfect(496))

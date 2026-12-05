@@ -1,0 +1,5 @@
+kaam sum3(a, b, c) {
+  wapas a + b + c
+}
+boldo(sum3(1, 2, 3))
+boldo(sum3(10, 20, 30))

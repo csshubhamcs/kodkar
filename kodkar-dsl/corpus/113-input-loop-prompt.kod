@@ -1,0 +1,4 @@
+chalao i = 1 se 3 {
+  manlo x = pucho("input " + i + "? ")
+  boldo("got " + x)
+}

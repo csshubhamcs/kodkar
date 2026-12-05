@@ -1,0 +1,9 @@
+manlo x = 10
+
+yadi (x > 5) {
+  boldo("Bada hai")
+} nahito (x > 3) {
+  boldo("Medium hai")
+} anyatha {
+  boldo("Chhota hai")
+}

@@ -1,0 +1,10 @@
+kaam pow(base, exp) {
+  manlo r = 1
+  chalao i = 1 se exp {
+    r = r * base
+  }
+  wapas r
+}
+boldo(pow(2, 10))
+boldo(pow(3, 4))
+boldo(pow(5, 3))

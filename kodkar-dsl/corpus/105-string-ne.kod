@@ -1,0 +1,7 @@
+manlo a = "hello"
+manlo b = "world"
+yadi (a != b) {
+  boldo("different")
+} anyatha {
+  boldo("same")
+}

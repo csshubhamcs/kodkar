@@ -1,0 +1,12 @@
+kaam sign(n) {
+  yadi (n > 0) {
+    wapas 1
+  }
+  yadi (n < 0) {
+    wapas -1
+  }
+  wapas 0
+}
+boldo(sign(5))
+boldo(sign(-3))
+boldo(sign(0))

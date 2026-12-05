@@ -1,0 +1,5 @@
+manlo a = num(pucho("a? "))
+manlo b = num(pucho("b? "))
+boldo("sum = " + (a + b))
+boldo("diff = " + (a - b))
+boldo("product = " + (a * b))

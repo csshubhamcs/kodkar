@@ -1,0 +1,7 @@
+manlo a = 10
+manlo b = 3
+boldo(a + b)
+boldo(a - b)
+boldo(a * b)
+boldo(a / b)
+boldo(a % b)

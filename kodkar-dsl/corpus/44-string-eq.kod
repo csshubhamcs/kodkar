@@ -1,0 +1,5 @@
+manlo a = "hi"
+manlo b = "hi"
+manlo c = "bye"
+boldo(a == b)
+boldo(a == c)

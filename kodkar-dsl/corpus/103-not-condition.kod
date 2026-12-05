@@ -1,0 +1,9 @@
+manlo done = jhoot
+manlo i = 0
+jabtak (!done) {
+  boldo(i)
+  i = i + 1
+  yadi (i >= 3) {
+    done = sach
+  }
+}

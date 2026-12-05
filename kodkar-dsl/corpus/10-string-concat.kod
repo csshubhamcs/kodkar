@@ -1,0 +1,3 @@
+manlo a = "Hello"
+manlo b = "World"
+boldo(a + " " + b)

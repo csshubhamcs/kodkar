@@ -1,0 +1,6 @@
+manlo i = 10
+jabtak (i >= 1) {
+  boldo(i)
+  i = i - 1
+}
+boldo("blast off")

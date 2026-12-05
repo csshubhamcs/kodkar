@@ -1,0 +1,8 @@
+manlo n = 4
+chalao i = 1 se n {
+  manlo row = ""
+  chalao j = 1 se n {
+    row = row + "#"
+  }
+  boldo(row)
+}

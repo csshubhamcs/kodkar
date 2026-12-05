@@ -1,0 +1,8 @@
+manlo c = pucho("haan ya na? ")
+yadi (c == "haan") {
+  boldo("accepted")
+} nahito (c == "na") {
+  boldo("rejected")
+} anyatha {
+  boldo("samajh nahi aaya")
+}

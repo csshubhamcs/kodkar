@@ -1,0 +1,9 @@
+kaam min2(a, b) {
+  yadi (a < b) {
+    wapas a
+  }
+  wapas b
+}
+boldo(min2(5, 9))
+boldo(min2(12, 3))
+boldo(min2(-2, -5))

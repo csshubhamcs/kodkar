@@ -1,0 +1,16 @@
+kaam leap(y) {
+  yadi (y % 400 == 0) {
+    wapas sach
+  }
+  yadi (y % 100 == 0) {
+    wapas jhoot
+  }
+  yadi (y % 4 == 0) {
+    wapas sach
+  }
+  wapas jhoot
+}
+boldo(leap(2000))
+boldo(leap(1900))
+boldo(leap(2024))
+boldo(leap(2023))

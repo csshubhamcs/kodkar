@@ -1,0 +1,8 @@
+manlo found = jhoot
+manlo target = 7
+chalao i = 1 se 10 {
+  yadi (i == target) {
+    found = sach
+  }
+}
+boldo(found)

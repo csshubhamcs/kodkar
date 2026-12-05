@@ -1,0 +1,6 @@
+manlo x = 2
+yadi (x > 5) {
+  boldo("bada")
+} anyatha {
+  boldo("chhota")
+}

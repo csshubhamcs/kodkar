@@ -1,0 +1,6 @@
+manlo x = 1
+boldo(x)
+x = x + 10
+boldo(x)
+x = x * 2
+boldo(x)

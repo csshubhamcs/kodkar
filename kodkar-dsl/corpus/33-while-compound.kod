@@ -1,0 +1,7 @@
+manlo i = 0
+manlo sum = 0
+jabtak (i < 10) {
+  sum = sum + i
+  i = i + 1
+}
+boldo(sum)

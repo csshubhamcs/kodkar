@@ -1,0 +1,12 @@
+kaam countDivisors(n) {
+  manlo count = 0
+  chalao i = 1 se n {
+    yadi (n % i == 0) {
+      count = count + 1
+    }
+  }
+  wapas count
+}
+boldo(countDivisors(12))
+boldo(countDivisors(7))
+boldo(countDivisors(24))

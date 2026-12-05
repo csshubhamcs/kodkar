@@ -1,0 +1,7 @@
+manlo n = 1234
+manlo sum = 0
+jabtak (n > 0) {
+  sum = sum + n % 10
+  n = (n - n % 10) / 10
+}
+boldo(sum)

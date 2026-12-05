@@ -1,0 +1,4 @@
+manlo x = 5
+manlo naam = "Dost"
+boldo(x)
+boldo(naam)

@@ -1,0 +1,4 @@
+kaam naam() {
+  wapas "Kodkar"
+}
+boldo(naam() + " rocks")

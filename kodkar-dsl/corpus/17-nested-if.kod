@@ -1,0 +1,9 @@
+manlo x = 10
+manlo y = 20
+yadi (x > 5) {
+  yadi (y > 15) {
+    boldo("dono bade")
+  } anyatha {
+    boldo("sirf x bada")
+  }
+}

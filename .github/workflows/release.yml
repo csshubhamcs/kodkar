@@ -1,0 +1,262 @@
+name: Build, version & publish
+
+# One workflow, two images. Every push to the default branch:
+#
+#   test  →  version  →  build (dsl ∥ ui)  →  release
+#
+# Images published to GHCR:
+#   ghcr.io/<owner>/<repo>-dsl:<version>  :<major.minor>  :latest
+#   ghcr.io/<owner>/<repo>-ui:<version>   :<major.minor>  :latest
+#
+# Pull either one and run it anywhere — see docker-compose.prod.yml.
+#
+# Version bumps default to PATCH. Put #minor or #major in the commit message to
+# go higher, or run the workflow manually and pick a level.
+#
+# No secrets to configure: GITHUB_TOKEN already has rights to push to GHCR.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:          # test only — never publishes
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump level"
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+env:
+  REGISTRY: ghcr.io
+
+# A second push while one is mid-release would race on the git tag.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ── 1. Prove it works before anything is published ────────────────────────
+  #
+  # This gate did not exist before: images were built and pushed straight from a
+  # green checkout, so a broken commit shipped a broken :latest. The JUnit suite
+  # covers the compiler (125 corpus programs through both emitters); the
+  # frontend build runs check-keyword-drift, which fails if the editor's keyword
+  # or operator lists ever disagree with the grammar.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Backend — build and test
+        working-directory: kodkar-dsl
+        run: ./gradlew build --no-daemon
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: kodkar-ui/package-lock.json
+
+      - name: Frontend — install, lint, build
+        working-directory: kodkar-ui
+        run: |
+          npm ci
+          npx eslint
+          npm run build
+
+      # The parity harness is the only check that proves the Java and JavaScript
+      # targets MEAN the same thing rather than merely both compiling. It needs
+      # the real /ws endpoint, so start the jar we just built.
+      - name: Parity — run both targets and diff their output
+        run: |
+          java -jar kodkar-dsl/build/libs/kodkar-*.jar &
+          for i in $(seq 1 60); do
+            curl -sf --max-time 2 http://localhost:7070/health >/dev/null && break
+            sleep 1
+          done
+          node tests/parity.mjs
+
+  # ── 2. Work out the next version ──────────────────────────────────────────
+  version:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+      major_minor: ${{ steps.next.outputs.major_minor }}
+      image_base: ${{ steps.next.outputs.image_base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # needed to see existing tags
+
+      - name: Compute next version
+        id: next
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet
+
+          latest="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' | sed 's/^v//' | sort -V | tail -1 || true)"
+
+          bump="${{ github.event.inputs.bump || '' }}"
+          if [ -z "$bump" ]; then
+            case "$(git log -1 --pretty=%B)" in
+              *'#major'*) bump=major ;;
+              *'#minor'*) bump=minor ;;
+              *)          bump=patch ;;
+            esac
+          fi
+
+          if [ -z "$latest" ]; then
+            version="1.0.0"
+            echo "No existing tags — starting at $version"
+          else
+            IFS=. read -r ma mi pa <<< "$latest"
+            case "$bump" in
+              major) ma=$((ma+1)); mi=0; pa=0 ;;
+              minor) mi=$((mi+1)); pa=0 ;;
+              *)     pa=$((pa+1)) ;;
+            esac
+            version="${ma}.${mi}.${pa}"
+            echo "Latest was $latest, bump=$bump -> $version"
+          fi
+
+          # Image names must be lowercase; owner/repo names need not be.
+          image_base="$(echo "${{ env.REGISTRY }}/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')"
+
+          {
+            echo "version=$version"
+            echo "major_minor=${version%.*}"
+            echo "image_base=$image_base"
+          } >> "$GITHUB_OUTPUT"
+
+  # ── 3. Two images, built in parallel ──────────────────────────────────────
+  #
+  # Same job, two contexts. Each publishes three tags: the exact version, the
+  # major.minor line, and latest. Pin the exact version in production; :latest
+  # is for trying it out.
+  build:
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: dsl
+            context: ./kodkar-dsl
+          - name: ui
+            context: ./kodkar-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push ${{ matrix.name }}
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: |
+            ${{ needs.version.outputs.image_base }}-${{ matrix.name }}:${{ needs.version.outputs.version }}
+            ${{ needs.version.outputs.image_base }}-${{ matrix.name }}:${{ needs.version.outputs.major_minor }}
+            ${{ needs.version.outputs.image_base }}-${{ matrix.name }}:latest
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+          # Only the UI reads these. NEXT_PUBLIC_* is baked in at BUILD time, so
+          # leaving the public URL empty makes the browser open its WebSocket on
+          # its OWN origin (/ws) — one domain, no backend host in the bundle.
+          # Set the repo variable only if the API lives on a second domain.
+          build-args: |
+            BACKEND_URL=${{ vars.BACKEND_URL || 'http://kodkar-dsl:7070' }}
+            NEXT_PUBLIC_KODKAR_API_URL=${{ vars.NEXT_PUBLIC_KODKAR_API_URL || '' }}
+
+  # ── 4. Tag the repo and cut the release ───────────────────────────────────
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Ship the compose file as a release asset, with the image name and version
+      # already filled in. The server then needs ONE curl and no clone:
+      #   curl -fsSLO .../releases/latest/download/docker-compose.prod.yml
+      - name: Prepare deploy file
+        env:
+          V: ${{ needs.version.outputs.version }}
+          IMG: ${{ needs.version.outputs.image_base }}
+        run: |
+          set -euo pipefail
+          sed -e "s|\${KODKAR_IMAGE:?set KODKAR_IMAGE, e.g. ghcr.io/you/kodkar}|\${KODKAR_IMAGE:-$IMG}|" \
+              -e "s|\${KODKAR_IMAGE:?set KODKAR_IMAGE}|\${KODKAR_IMAGE:-$IMG}|" \
+              -e "s|\${KODKAR_TAG:-latest}|\${KODKAR_TAG:-$V}|" \
+              docker-compose.prod.yml > deploy-compose.yml
+          echo "--- pinned to $IMG @ $V ---"
+          grep -E 'image:' deploy-compose.yml
+          mv deploy-compose.yml docker-compose.prod.yml
+
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ needs.version.outputs.version }}
+          IMG: ${{ needs.version.outputs.image_base }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$V" -m "Release v$V"
+          git push origin "v$V"
+
+          gh release create "v$V" --title "v$V" --generate-notes \
+            --notes "
+          ### Deploy — one file, no clone
+
+          On the server:
+
+          \`\`\`bash
+          curl -fsSLO https://github.com/${{ github.repository }}/releases/download/v\$V/docker-compose.prod.yml
+          export KODKAR_DOMAIN=your.domain.com
+          docker compose -f docker-compose.prod.yml up -d
+          \`\`\`
+
+          The image name and tag are already pinned in that file. Caddy obtains a
+          TLS certificate for \$KODKAR_DOMAIN by itself — point DNS at the server
+          and open ports 80 and 443 first.
+
+          ### Images
+
+          \`\`\`
+          $IMG-dsl:$V
+          $IMG-ui:$V
+          \`\`\`
+          " \
+            docker-compose.prod.yml
+
+      - name: Summary
+        run: |
+          {
+            echo "## Released v${{ needs.version.outputs.version }}"
+            echo '```'
+            echo "${{ needs.version.outputs.image_base }}-dsl:${{ needs.version.outputs.version }}"
+            echo "${{ needs.version.outputs.image_base }}-ui:${{ needs.version.outputs.version }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

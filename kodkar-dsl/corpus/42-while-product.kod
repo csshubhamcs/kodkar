@@ -1,0 +1,7 @@
+manlo n = 1
+manlo prod = 1
+jabtak (n <= 5) {
+  prod = prod * n
+  n = n + 1
+}
+boldo(prod)

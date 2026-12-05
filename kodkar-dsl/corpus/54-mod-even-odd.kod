@@ -1,0 +1,9 @@
+chalao i = 1 se 6 {
+  yadi (i % 2 == 0) {
+    boldo(i)
+    boldo("even")
+  } anyatha {
+    boldo(i)
+    boldo("odd")
+  }
+}

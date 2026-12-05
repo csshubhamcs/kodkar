@@ -1,0 +1,19 @@
+# Installed fresh from package-lock.json inside the image
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# NOTE: lib/generated/ is NOT ignored — the frontend build context excludes
+# kodkar-dsl/, so sync-lang-config.mjs falls back to that committed copy.
+
+# Local env
+.env
+.env.local
+.env*.local
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

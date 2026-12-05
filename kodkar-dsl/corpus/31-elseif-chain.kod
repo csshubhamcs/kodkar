@@ -1,0 +1,12 @@
+manlo g = 75
+yadi (g >= 90) {
+  boldo("A")
+} nahito (g >= 80) {
+  boldo("B")
+} nahito (g >= 70) {
+  boldo("C")
+} nahito (g >= 60) {
+  boldo("D")
+} anyatha {
+  boldo("F")
+}

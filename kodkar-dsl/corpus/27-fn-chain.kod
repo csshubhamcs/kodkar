@@ -1,0 +1,7 @@
+kaam doub(x) {
+  wapas x * 2
+}
+kaam quad(x) {
+  wapas doub(doub(x))
+}
+boldo(quad(3))

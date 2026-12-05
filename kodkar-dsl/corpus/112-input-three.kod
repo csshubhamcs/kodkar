@@ -1,0 +1,4 @@
+manlo a = pucho("a? ")
+manlo b = pucho("b? ")
+manlo c = pucho("c? ")
+boldo(a + "-" + b + "-" + c)

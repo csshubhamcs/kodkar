@@ -1,0 +1,8 @@
+kaam area(w, h) {
+  wapas w * h
+}
+kaam perim(w, h) {
+  wapas 2 * (w + h)
+}
+boldo(area(5, 3))
+boldo(perim(5, 3))

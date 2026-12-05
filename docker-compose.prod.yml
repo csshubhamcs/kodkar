@@ -1,0 +1,134 @@
+# Production stack — the ONLY file you need on the server. No clone, no build.
+#
+#   curl -fsSLO https://github.com/<you>/<repo>/releases/latest/download/docker-compose.prod.yml
+#   export KODKAR_IMAGE=ghcr.io/<you>/<repo>   # omit if the release pre-filled it
+#   export KODKAR_TAG=1.0.0
+#   export KODKAR_DOMAIN=kodkar.example.com
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# Pulls the two images GitHub Actions published, puts a TLS proxy in front, and
+# exposes nothing else:
+#
+#   Internet ──▶ caddy :80/:443 ──┬─ /ws, /ws/lsp ─▶ kodkar-dsl:7070
+#                                 └─ everything else ▶ kodkar-ui:7001
+#
+# The Caddy config is inlined below, so there is no second file to copy.
+# Requires Docker Compose v2.23+ (`docker compose version`).
+#
+# If the GHCR packages are private, log in first:
+#   echo $GITHUB_TOKEN | docker login ghcr.io -u <username> --password-stdin
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    networks: [kodkar]
+    ports:
+      - "80:80"           # ACME HTTP challenge + the http->https redirect
+      - "443:443"
+      - "443:443/udp"     # HTTP/3
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy-data:/data      # issued certificates — keep, or you re-issue every restart
+      - caddy-config:/config
+    depends_on:
+      kodkar-ui:
+        condition: service_healthy
+      kodkar-dsl:
+        condition: service_healthy
+
+  kodkar-dsl:
+    image: ${KODKAR_IMAGE:?set KODKAR_IMAGE, e.g. ghcr.io/you/kodkar}-dsl:${KODKAR_TAG:-latest}
+    restart: unless-stopped
+    networks: [kodkar]
+    # No `ports:` on purpose. This service compiles and RUNS user-submitted code;
+    # publishing 7070 would put that straight on the internet, past the proxy.
+    expose:
+      - "7070"
+    environment:
+      # A browser cannot forge Origin, so this is what stops another website
+      # embedding your playground and spending your CPU.
+      KODKAR_ALLOWED_ORIGINS: https://${KODKAR_DOMAIN:?set KODKAR_DOMAIN, e.g. kodkar.example.com}
+      # Each concurrent run forks a JVM (~128 MB + a core). Lower it on a small box.
+      KODKAR_MAX_CONCURRENT_RUNS: ${KODKAR_MAX_CONCURRENT_RUNS:-8}
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7070/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    # Holds per-session state for interactive pucho() prompts — keep at one replica.
+    deploy:
+      resources:
+        limits:
+          memory: ${KODKAR_DSL_MEMORY:-3g}
+
+  kodkar-ui:
+    image: ${KODKAR_IMAGE:?set KODKAR_IMAGE}-ui:${KODKAR_TAG:-latest}
+    restart: unless-stopped
+    networks: [kodkar]
+    expose:
+      - "7001"
+    environment:
+      # Server-side rendering only. Never leaves the internal network, and is
+      # unrelated to the WebSocket the browser opens for itself.
+      BACKEND_URL: http://kodkar-dsl:7070
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7001/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+# The reverse-proxy config, inlined so this stays a one-file deploy.
+# ${KODKAR_DOMAIN} is substituted by Compose before Caddy ever sees it.
+configs:
+  caddyfile:
+    content: |
+      ${KODKAR_DOMAIN} {
+        encode zstd gzip
+
+        # ORDER MATTERS: /ws* must be matched before the catch-all, or the UI
+        # swallows it and the editor silently loses its compiler.
+        # One matcher covers both /ws (compile+run) and /ws/lsp (language server).
+        # Caddy performs the Upgrade handshake itself and sets no idle timeout,
+        # which matters: an editor session sits open for hours between keystrokes.
+        handle /ws* {
+          reverse_proxy kodkar-dsl:7070 {
+            flush_interval -1
+          }
+        }
+
+        handle {
+          reverse_proxy kodkar-ui:7001
+        }
+
+        header {
+          Strict-Transport-Security "max-age=31536000; includeSubDomains"
+          X-Content-Type-Options "nosniff"
+          Referrer-Policy "strict-origin-when-cross-origin"
+          -Server
+        }
+
+        log {
+          output stdout
+          format console
+        }
+      }
+
+# NOTE: the public WebSocket URL is NOT set here. The UI image is built with
+# NEXT_PUBLIC_KODKAR_API_URL empty, so the browser opens its socket on the page's
+# own origin (wss://$KODKAR_DOMAIN/ws) and Caddy routes it to the compiler. That
+# is what lets ONE image serve any domain — NEXT_PUBLIC_* is baked in at build
+# time, so a per-host value would mean a per-host image.
+
+networks:
+  kodkar:
+    name: kodkar
+    driver: bridge
+
+volumes:
+  caddy-data:
+  caddy-config:

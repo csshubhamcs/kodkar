@@ -1,0 +1,4 @@
+manlo price = num(pucho("Price per item? "))
+manlo qty = num(pucho("Kitne chahiye? "))
+manlo total = price * qty
+boldo("Total: " + total)

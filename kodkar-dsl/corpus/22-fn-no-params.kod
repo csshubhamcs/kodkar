@@ -1,0 +1,4 @@
+kaam greet() {
+  wapas "Namaste"
+}
+boldo(greet())

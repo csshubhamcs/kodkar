@@ -1,0 +1,10 @@
+kaam rangeSum(lo, hi) {
+  manlo s = 0
+  chalao i = lo se hi {
+    s = s + i
+  }
+  wapas s
+}
+boldo(rangeSum(1, 10))
+boldo(rangeSum(5, 15))
+boldo(rangeSum(0, 0))

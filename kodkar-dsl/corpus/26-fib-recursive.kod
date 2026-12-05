@@ -1,0 +1,7 @@
+kaam fib(n) {
+  yadi (n < 2) {
+    wapas n
+  }
+  wapas fib(n - 1) + fib(n - 2)
+}
+boldo(fib(10))

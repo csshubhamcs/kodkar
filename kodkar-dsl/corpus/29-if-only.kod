@@ -1,0 +1,5 @@
+manlo x = 10
+yadi (x > 5) {
+  boldo("bada")
+}
+boldo("done")

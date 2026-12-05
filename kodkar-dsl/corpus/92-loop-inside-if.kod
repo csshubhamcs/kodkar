@@ -1,0 +1,6 @@
+manlo flag = sach
+yadi (flag) {
+  chalao i = 1 se 4 {
+    boldo(i * 2)
+  }
+}

@@ -1,0 +1,545 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KODKAR DESIGN SYSTEM — "Ink & Haldi"
+
+   A warm, papery developer tool.
+
+   The palette is built from four pigments used in Indian miniature painting
+   (Pahari, Basohli, Mughal) — not from the flag and not from a spice rack:
+
+     sindoor  vermillion        — the brand. Actions, the mark, "run".
+     neel     indigo            — structure. Keywords, links, Devanagari glosses.
+     haldi    turmeric ochre    — numbers, highlights, caution.
+     patina   copper-sulphate   — strings, success, output that worked.
+
+   They sit on warm grounds — kajal (lampblack) in dark, khariya (kaolin white)
+   in light — rather than the cold blue-grey every other dev tool uses. The
+   warmth is what makes it feel fun; the hairlines, small radii and flat
+   surfaces are what keep it a credible tool.
+
+   Everything is a token. Components contain no raw hex. Both themes are
+   authored in full — neither is the other one run through a filter.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* ── Type families ───────────────────────────────────────────────────────
+     One superfamily, three scripts. IBM Plex Sans and IBM Plex Sans Devanagari
+     were drawn as companions — same skeleton, same weight axis, matched metrics
+     — so a Hinglish line like `boldo — बोल दो` sits on one baseline instead of
+     looking like two fonts shoved together. Plex Mono completes it for code.
+     Devanagari follows the Latin family in the stack so the browser falls
+     through per glyph: Latin resolves in Plex Sans, Devanagari in Plex Sans
+     Devanagari. Anywhere the text is Devanagari-only we name it outright via
+     `.deva`, which removes the chance of an OS font being substituted first. */
+  --font-sans: var(--font-plex-sans), var(--font-plex-devanagari), ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, monospace;
+  --font-deva: var(--font-plex-devanagari), "Noto Sans Devanagari", "Nirmala UI",
+    sans-serif;
+
+  /* ── Type scale ──────────────────────────────────────────────────────────
+     A ~1.25 ratio, clamped at the display end so headlines shrink on phones
+     without a second stylesheet. Line-heights are set with the Devanagari
+     shirorekha in mind: matras rise above and drop below on nearly every
+     syllable, so mixed-script copy runs at 1.6–1.7 rather than Latin's 1.5. */
+  --text-micro: 0.6875rem;    /* 11px — uppercase labels, status strips */
+  --text-micro--line-height: 1.45;
+  --text-xs: 0.75rem;         /* 12px */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.8125rem;       /* 13px — dense UI, panel chrome */
+  --text-sm--line-height: 1.55;
+  --text-base: 0.9375rem;     /* 15px — UI default */
+  --text-base--line-height: 1.6;
+  --text-body: 1.0625rem;     /* 17px — prose */
+  --text-body--line-height: 1.7;
+  --text-lead: 1.1875rem;     /* 19px — deck / intro */
+  --text-lead--line-height: 1.6;
+  --text-h4: 1.0625rem;
+  --text-h4--line-height: 1.4;
+  --text-h3: 1.3125rem;
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.5rem, 1.15rem + 1.6vw, 2rem);
+  --text-h2--line-height: 1.22;
+  --text-h1: clamp(1.9rem, 1.3rem + 2.6vw, 2.75rem);
+  --text-h1--line-height: 1.14;
+  --text-display: clamp(2.25rem, 1.2rem + 4.8vw, 4rem);
+  --text-display--line-height: 1.05;
+
+  /* ── Radii — squared-off. Nothing is a pill except badges and dots. ───── */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  /* ── Layout rhythm ───────────────────────────────────────────────────────
+     Three widths carry the whole site: the shell every page centres on, the
+     measure long-form copy is held to, and the docs rail. */
+  --container-shell: 72rem;   /* 1152px content shell */
+  --container-prose: 46rem;   /* 736px — the 720-760px measure every
+                                 well-built docs site converges on */
+  --container-rail: 15.5rem;  /* 248px docs sidebar */
+
+  /* ── Motion ──────────────────────────────────────────────────────────────
+     Short and mechanical. Transform and opacity only. Nothing floats, pulses,
+     breathes, or animates a gradient. The single exception is the run sweep,
+     which is honest feedback for work of unknown duration. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ── Colour ──────────────────────────────────────────────────────────────
+     Values here are the DARK theme (the default). [data-theme="light"] below
+     redefines every single one; nothing is left to inherit or invert. */
+
+  /* Surfaces — kajal, a warm ink-black, never blue-black */
+  --color-bg: #14110e;
+  --color-surface: #1c1815;
+  --color-surface-2: #241f1b;
+  --color-surface-3: #2e2823;
+  --color-line: #302a25;
+  --color-line-strong: #453d36;
+
+  /* Text */
+  --color-fg: #f4efe8;
+  --color-fg-muted: #bdb3a6;
+  --color-fg-subtle: #958b7e;
+  --color-fg-faint: #7a7167;
+
+  /* Brand — sindoor vermillion */
+  --color-brand: #ff8a66;        /* text & icons on a surface */
+  --color-brand-solid: #c94a2c;  /* fills; always paired with --brand-fg */
+  --color-brand-hover: #d95737;
+  --color-brand-fg: #ffffff;
+  --color-brand-soft: #2a1712;
+  --color-brand-line: #4a281d;
+
+  /* Neutral solid — the "ink" button. Inverts between themes by design. */
+  --color-primary: #f4efe8;
+  --color-primary-hover: #ffffff;
+  --color-primary-fg: #14110e;
+
+  /* Neel — indigo */
+  --color-indigo: #8fa8e8;
+  --color-indigo-soft: #171b2b;
+  --color-indigo-line: #2a3352;
+
+  /* Haldi — turmeric ochre */
+  --color-haldi: #f0be52;
+  --color-haldi-soft: #241c0c;
+  --color-haldi-line: #453718;
+
+  /* Patina — copper sulphate; also "success / it ran" */
+  --color-ok: #6fcb93;
+  --color-ok-soft: #10211a;
+  --color-ok-line: #1e4433;
+
+  /* Lac — error. Deliberately more crimson than the brand vermillion so a
+     failed run never reads as a brand moment. */
+  --color-danger: #ff8080;
+  --color-danger-soft: #2a1214;
+  --color-danger-line: #4e2226;
+
+  /* Code — the same four pigments assigned to token classes. Monaco is themed
+     from the identical values in lib/kodkar-lang.ts, so a snippet on the docs
+     page and the same snippet in the live editor are never a shade apart. */
+  --color-code-keyword: #8fa8e8;
+  --color-code-builtin: #ff8a66;
+  --color-code-string: #6fcb93;
+  --color-code-number: #f0be52;
+  --color-code-comment: #8a8074;
+  --color-code-ident: #f4efe8;
+  --color-code-punct: #958b7e;
+}
+
+/* ═══ Light theme — khariya, an unbleached paper ══════════════════════════ */
+:root[data-theme="light"] {
+  --color-bg: #faf7f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4efe5;
+  --color-surface-3: #ebe4d7;
+  --color-line: #e3dbcc;
+  --color-line-strong: #cfc5b1;
+
+  --color-fg: #1e1915;
+  --color-fg-muted: #5c5348;
+  --color-fg-subtle: #6f6558;
+  --color-fg-faint: #8a8073;
+
+  --color-brand: #b23f24;
+  --color-brand-solid: #c24428;
+  --color-brand-hover: #a0381e;
+  --color-brand-fg: #ffffff;
+  --color-brand-soft: #fbede8;
+  --color-brand-line: #f0d5c9;
+
+  --color-primary: #1e1915;
+  --color-primary-hover: #332b24;
+  --color-primary-fg: #faf7f0;
+
+  --color-indigo: #2f4478;
+  --color-indigo-soft: #edeff7;
+  --color-indigo-line: #d3daee;
+
+  --color-haldi: #8a5a06;
+  --color-haldi-soft: #fbf2dc;
+  --color-haldi-line: #eedcb0;
+
+  --color-ok: #2e6b4a;
+  --color-ok-soft: #e9f3ec;
+  --color-ok-line: #c9e2d2;
+
+  --color-danger: #b02020;
+  --color-danger-soft: #fcecec;
+  --color-danger-line: #f3d0d0;
+
+  --color-code-keyword: #2f4478;
+  --color-code-builtin: #b23f24;
+  --color-code-string: #2e6b4a;
+  --color-code-number: #8a5a06;
+  --color-code-comment: #7a7063;
+  --color-code-ident: #1e1915;
+  --color-code-punct: #6f6558;
+}
+
+/* ═══ Elevation ═══════════════════════════════════════════════════════════
+   Warm-tinted, tight, short-throw. Dark mode leans on borders because shadows
+   are near-invisible on ink-black, so the two themes get different stacks
+   rather than one compromise that serves neither. */
+:root {
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.28);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 8px 20px rgb(0 0 0 / 0.34);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.42), 0 18px 44px rgb(0 0 0 / 0.42);
+  --edge-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --edge-top-inverse: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  --well-shadow: inset 0 1px 2px rgb(0 0 0 / 0.28);
+}
+
+:root[data-theme="light"] {
+  --shadow-xs: 0 1px 1px rgb(61 44 30 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(61 44 30 / 0.07), 0 2px 5px rgb(61 44 30 / 0.05);
+  --shadow-md: 0 2px 4px rgb(61 44 30 / 0.07), 0 8px 18px rgb(61 44 30 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(61 44 30 / 0.08), 0 18px 40px rgb(61 44 30 / 0.12);
+  --edge-top: inset 0 1px 0 rgb(255 255 255 / 0.85);
+  --edge-top-inverse: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --well-shadow: inset 0 1px 2px rgb(61 44 30 / 0.07);
+}
+
+/* ═══ Base ════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  border-color: var(--color-line);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+  /* Deliberately not `transition: all` — a theme flip should recolour, not
+     re-animate every layout property on the page. */
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+/* Width safety by construction: no page may scroll sideways at any width. */
+html,
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brand-solid);
+  color: var(--color-brand-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Monaco draws its own focus affordance; a browser ring on top double-draws. */
+.monaco-editor :focus-visible,
+.monaco-editor textarea:focus {
+  outline: none;
+}
+
+/* ═══ Utilities ═══════════════════════════════════════════════════════════ */
+
+/* Tabular figures for anything that updates in place — line/col readouts,
+   counts, timings — so numbers don't jitter as they change. */
+.nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* A Devanagari gloss. Named outright rather than left to fallback, and given
+   extra leading because matras need headroom above the shirorekha. */
+.deva {
+  font-family: var(--font-deva);
+  font-size: 1.05em;
+  line-height: 1.75;
+}
+
+/* A raised surface: hairline plus the light catching its top edge. */
+.raised {
+  box-shadow: var(--edge-top), var(--shadow-sm);
+}
+.raised-sm {
+  box-shadow: var(--edge-top), var(--shadow-xs);
+}
+
+/* An inset surface: toolbars, segmented-control tracks, code wells. */
+.well {
+  box-shadow: var(--well-shadow);
+}
+
+/* ── Tilt card ────────────────────────────────────────────────────────────
+   The hero's one piece of physicality.
+
+   Depth here is real geometry, not a drop-shadow pretending: a perspective
+   root, a stage that actually rotates in three axes, a second sheet sitting
+   behind the first at negative Z, and a contact shadow that slides opposite
+   the tilt the way a shadow does when you lean a card over a table. The whole
+   effect is driven by four unitless custom properties written by JS on every
+   animation frame — no React render per frame, no layout property animated.
+
+   Angles are deliberately small (≈5°). Past that a code listing stops being
+   readable and starts being a carousel.
+
+   `--tilt-rx` / `--tilt-ry`  rotation in degrees, unitless so px maths works
+   `--tilt-gx` / `--tilt-gy`  where the light is catching, as a percentage
+   `--tilt-lift`              0 at rest, 1 while the pointer is on the card */
+.tilt-root {
+  --tilt-rx: 1.2;
+  --tilt-ry: -3;
+  --tilt-gx: 50%;
+  --tilt-gy: 0%;
+  --tilt-lift: 0;
+  position: relative;
+  perspective: 1300px;
+  perspective-origin: 50% 45%;
+}
+
+.tilt-stage {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--tilt-rx) * 1deg)) rotateY(calc(var(--tilt-ry) * 1deg))
+    translateZ(calc(var(--tilt-lift) * 14px));
+}
+
+/* The second sheet. A card on a desk is rarely the only card on the desk. */
+.tilt-sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  transform: translate3d(var(--tilt-stack, 24px), var(--tilt-stack, 24px), -46px);
+}
+
+/* On a phone the card already runs to both gutters, so a 24px stack offset
+   would push the sheet under the edge of the screen and read as a clipping
+   bug rather than as a second sheet. Half the offset, same idea. */
+@media (width < 40rem) {
+  .tilt-root {
+    --tilt-stack: 11px;
+  }
+}
+
+/* Contact shadow. Lives outside the preserve-3d stage so it stays flat on the
+   "table" and can be moved in plain pixels against the tilt. */
+.tilt-shadow {
+  position: absolute;
+  inset: 8% 4% 2%;
+  border-radius: 28px;
+  background: var(--tilt-shadow-color);
+  filter: blur(26px);
+  opacity: calc(0.6 + var(--tilt-lift) * 0.4);
+  transform: translate3d(
+    calc(var(--tilt-ry) * -2.6px),
+    calc(var(--tilt-rx) * 2.6px + 20px + var(--tilt-lift) * 10px),
+    0
+  );
+}
+
+/* Specular catch. Tinted per theme — a white gloss is invisible on white paper,
+   so light mode catches the vermillion instead. */
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    460px circle at var(--tilt-gx) var(--tilt-gy),
+    var(--tilt-sheen-color),
+    transparent 62%
+  );
+  opacity: var(--tilt-lift);
+  transform: translateZ(1px);
+}
+
+:root {
+  --tilt-shadow-color: rgb(0 0 0 / 0.55);
+  --tilt-sheen-color: rgb(255 255 255 / 0.09);
+}
+
+:root[data-theme="light"] {
+  /* Warm, not neutral: the ground is unbleached paper, and a grey shadow on a
+     warm ground is the one thing that instantly reads as a stock component. */
+  --tilt-shadow-color: rgb(78 54 34 / 0.34);
+  --tilt-sheen-color: rgb(194 68 40 / 0.07);
+}
+
+/* ── Run sweep ────────────────────────────────────────────────────────────
+   A 2px indeterminate sweep. We cannot know how long a user's program will
+   take, so we never draw a fake percentage. */
+.progress-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-brand) 45%,
+    var(--color-brand) 55%,
+    transparent 100%
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.1s var(--ease-in-out) infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: -45% 0;
+  }
+  to {
+    background-position: 145% 0;
+  }
+}
+
+/* ── Enter ────────────────────────────────────────────────────────────────
+   One entrance animation, used only above the fold. 10px and 380ms — a
+   settle, not a flourish. There is no scroll-reveal anywhere on the site. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 380ms var(--ease-out) both;
+}
+
+.caret {
+  animation: caret 1.1s step-end infinite;
+}
+
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-faint);
+  background-clip: content-box;
+}
+
+/* ── Docs prose ───────────────────────────────────────────────────────────
+   Scoped typography for long-form copy, held to a ~68ch measure by the
+   `max-w-prose` token above. */
+.prose-kod {
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--color-fg-muted);
+}
+.prose-kod strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.prose-kod code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--color-brand);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-line);
+  border-radius: var(--radius-xs);
+  padding: 0.1em 0.34em;
+}
+.prose-kod a {
+  color: var(--color-indigo);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ═══ Reduced motion ══════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+  /* The run sweep is the one place motion carries information rather than
+     decoration, so it degrades to a solid bar rather than to nothing. */
+  .progress-sweep {
+    animation: none !important;
+    background: var(--color-brand);
+    background-size: 100% 100%;
+  }
+}

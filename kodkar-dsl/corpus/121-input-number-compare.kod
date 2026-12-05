@@ -1,0 +1,8 @@
+manlo x = pucho("Enter you age")
+yadi (x > 25) {
+  boldo("Bada hai")
+} nahito ((x < 25) || (x > 20)) {
+  boldo("bhai hai")
+} anyatha {
+  boldo("Chhota hai")
+}

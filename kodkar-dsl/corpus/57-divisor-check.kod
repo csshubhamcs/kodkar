@@ -1,0 +1,6 @@
+kaam divides(a, b) {
+  wapas a % b == 0
+}
+boldo(divides(20, 4))
+boldo(divides(20, 7))
+boldo(divides(100, 25))

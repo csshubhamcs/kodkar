@@ -1,0 +1,9 @@
+kaam rpow(b, e) {
+  yadi (e == 0) {
+    wapas 1
+  }
+  wapas b * rpow(b, e - 1)
+}
+boldo(rpow(2, 8))
+boldo(rpow(3, 5))
+boldo(rpow(10, 3))

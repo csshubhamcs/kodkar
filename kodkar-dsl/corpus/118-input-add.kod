@@ -1,0 +1,3 @@
+manlo a = num(pucho("Pehla number? "))
+manlo b = num(pucho("Doosra number? "))
+boldo(a + b)

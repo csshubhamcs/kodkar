@@ -1,0 +1,6 @@
+kaam limit() {
+  wapas 4
+}
+chalao i = 0 jabtak i < limit() badha 2 {
+  boldo(i)
+}

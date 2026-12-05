@@ -1,0 +1,10 @@
+kaam sumSq(n) {
+  manlo s = 0
+  chalao i = 1 se n {
+    s = s + i * i
+  }
+  wapas s
+}
+boldo(sumSq(3))
+boldo(sumSq(5))
+boldo(sumSq(10))

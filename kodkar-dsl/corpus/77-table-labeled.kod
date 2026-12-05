@@ -1,0 +1,6 @@
+kaam table(n) {
+  chalao i = 1 se 5 {
+    boldo(n + " x " + i + " = " + (n * i))
+  }
+}
+table(3)

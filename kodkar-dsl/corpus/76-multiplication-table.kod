@@ -1,0 +1,4 @@
+manlo n = 7
+chalao i = 1 se 10 {
+  boldo(n * i)
+}

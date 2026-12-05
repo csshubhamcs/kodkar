@@ -1,0 +1,4 @@
+kaam nothing() {
+}
+nothing()
+boldo("after")

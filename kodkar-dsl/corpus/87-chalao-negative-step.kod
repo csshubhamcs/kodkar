@@ -1,0 +1,3 @@
+chalao i = 10 jabtak i >= 1 badha -1 {
+  boldo(i)
+}

@@ -1,0 +1,9 @@
+kaam rsum(n) {
+  yadi (n <= 0) {
+    wapas 0
+  }
+  wapas n + rsum(n - 1)
+}
+boldo(rsum(5))
+boldo(rsum(10))
+boldo(rsum(100))

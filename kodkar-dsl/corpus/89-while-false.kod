@@ -1,0 +1,6 @@
+manlo x = 0
+jabtak (x > 5) {
+  boldo("never runs")
+  x = x + 1
+}
+boldo("done")

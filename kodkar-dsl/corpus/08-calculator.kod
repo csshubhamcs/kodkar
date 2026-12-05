@@ -1,0 +1,24 @@
+kaam jodo(a, b) {
+  wapas a + b
+}
+
+kaam ghatao(a, b) {
+  wapas a - b
+}
+
+kaam guna(a, b) {
+  wapas a * b
+}
+
+kaam bhag(a, b) {
+  yadi (b == 0) {
+    boldo("Galat: zero se bhag nahi sakte!")
+    wapas 0
+  }
+  wapas a / b
+}
+
+boldo(jodo(10, 5))
+boldo(ghatao(10, 5))
+boldo(guna(10, 5))
+boldo(bhag(10, 5))

@@ -1,0 +1,6 @@
+kaam repeat(word, times) {
+  chalao i = 1 se times {
+    boldo(word)
+  }
+}
+repeat("kodkar", 3)

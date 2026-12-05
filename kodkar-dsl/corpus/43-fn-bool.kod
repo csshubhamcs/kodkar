@@ -1,0 +1,8 @@
+kaam isPos(n) {
+  yadi (n > 0) {
+    wapas sach
+  }
+  wapas jhoot
+}
+boldo(isPos(5))
+boldo(isPos(-3))

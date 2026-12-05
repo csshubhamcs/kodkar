@@ -1,0 +1,9 @@
+kaam max2(a, b) {
+  yadi (a > b) {
+    wapas a
+  }
+  wapas b
+}
+boldo(max2(5, 9))
+boldo(max2(12, 3))
+boldo(max2(7, 7))

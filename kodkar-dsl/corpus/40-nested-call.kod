@@ -1,0 +1,4 @@
+kaam inc(x) {
+  wapas x + 1
+}
+boldo(inc(inc(inc(10))))

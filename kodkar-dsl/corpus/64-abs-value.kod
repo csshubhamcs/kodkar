@@ -1,0 +1,9 @@
+kaam abs(n) {
+  yadi (n < 0) {
+    wapas -n
+  }
+  wapas n
+}
+boldo(abs(7))
+boldo(abs(-12))
+boldo(abs(0))

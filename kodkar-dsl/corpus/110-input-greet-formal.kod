@@ -1,0 +1,3 @@
+manlo naam = pucho("Naam? ")
+manlo age = pucho("Umar? ")
+boldo("Namaste " + naam + ", umar " + age)

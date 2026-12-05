@@ -1,0 +1,11 @@
+kaam reverse(n) {
+  manlo r = 0
+  jabtak (n > 0) {
+    r = r * 10 + n % 10
+    n = (n - n % 10) / 10
+  }
+  wapas r
+}
+boldo(reverse(123))
+boldo(reverse(9876))
+boldo(reverse(50))

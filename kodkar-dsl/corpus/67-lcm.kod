@@ -1,0 +1,13 @@
+kaam gcd(a, b) {
+  jabtak (b != 0) {
+    manlo t = b
+    b = a % b
+    a = t
+  }
+  wapas a
+}
+kaam lcm(a, b) {
+  wapas a * b / gcd(a, b)
+}
+boldo(lcm(4, 6))
+boldo(lcm(12, 18))

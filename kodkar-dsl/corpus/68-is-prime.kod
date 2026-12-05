@@ -1,0 +1,15 @@
+kaam isPrime(n) {
+  yadi (n < 2) {
+    wapas jhoot
+  }
+  chalao i = 2 jabtak i * i <= n {
+    yadi (n % i == 0) {
+      wapas jhoot
+    }
+  }
+  wapas sach
+}
+boldo(isPrime(2))
+boldo(isPrime(9))
+boldo(isPrime(17))
+boldo(isPrime(25))

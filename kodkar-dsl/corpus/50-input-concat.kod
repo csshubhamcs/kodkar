@@ -1,0 +1,4 @@
+manlo first = pucho("first name: ")
+manlo last = pucho("last name: ")
+manlo full = first + " " + last
+boldo("Hello, " + full + "!")

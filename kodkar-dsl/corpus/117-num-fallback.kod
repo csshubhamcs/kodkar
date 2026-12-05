@@ -1,0 +1,3 @@
+boldo(num("abc"))
+boldo(num("") + 5)
+boldo(num("xyz") + num("42"))

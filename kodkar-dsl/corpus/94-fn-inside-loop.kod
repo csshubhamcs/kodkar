@@ -1,0 +1,6 @@
+kaam sq(x) {
+  wapas x * x
+}
+chalao i = 1 se 5 {
+  boldo(sq(i))
+}

@@ -1,0 +1,3 @@
+manlo x = 5
+boldo(-x)
+boldo(-10 + 3)

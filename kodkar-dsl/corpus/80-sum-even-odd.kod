@@ -1,0 +1,11 @@
+manlo even = 0
+manlo odd = 0
+chalao i = 1 se 10 {
+  yadi (i % 2 == 0) {
+    even = even + i
+  } anyatha {
+    odd = odd + i
+  }
+}
+boldo(even)
+boldo(odd)

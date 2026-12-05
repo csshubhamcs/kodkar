@@ -1,0 +1,8 @@
+manlo a = 5
+manlo b = 10
+boldo(a == b)
+boldo(a != b)
+boldo(a < b)
+boldo(a > b)
+boldo(a <= 5)
+boldo(b >= 10)

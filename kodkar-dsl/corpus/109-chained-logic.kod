@@ -1,0 +1,7 @@
+kaam inRange(x, lo, hi) {
+  wapas x >= lo && x <= hi
+}
+boldo(inRange(5, 1, 10))
+boldo(inRange(15, 1, 10))
+boldo(inRange(1, 1, 10))
+boldo(inRange(10, 1, 10))

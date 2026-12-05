@@ -1,0 +1,10 @@
+kaam jodo(a, b) {
+  wapas a + b
+}
+
+kaam double(x) {
+  wapas x * 2
+}
+
+boldo(jodo(3, 4))
+boldo(double(5))

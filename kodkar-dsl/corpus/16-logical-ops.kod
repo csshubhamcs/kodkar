@@ -1,0 +1,5 @@
+manlo a = sach
+manlo b = jhoot
+boldo(a && b)
+boldo(a || b)
+boldo(!a && b)

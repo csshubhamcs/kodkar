@@ -1,0 +1,3 @@
+manlo a = pucho("first: ")
+manlo b = pucho("second: ")
+boldo(a + " aur " + b)

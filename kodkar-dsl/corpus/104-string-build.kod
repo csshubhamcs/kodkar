@@ -1,0 +1,4 @@
+manlo greeting = "Namaste"
+manlo name = "Kodkar"
+manlo msg = greeting + ", " + name + "!"
+boldo(msg)

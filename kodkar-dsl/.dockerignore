@@ -1,0 +1,26 @@
+# Build output — regenerated inside the image
+build/
+bin/
+.gradle/
+src-gen/
+model/
+xtend-gen/
+.xtext-gen/
+*.class
+*.log
+
+# Xtext downloads this during the build
+*.antlr-generator-*.jar
+
+# Not needed to produce the jar
+corpus/
+src/test/
+
+# Editors / OS
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+.DS_Store

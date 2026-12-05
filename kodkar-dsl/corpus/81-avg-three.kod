@@ -1,0 +1,6 @@
+kaam avg(a, b, c) {
+  wapas (a + b + c) / 3
+}
+boldo(avg(3, 6, 9))
+boldo(avg(10, 20, 30))
+boldo(avg(1, 2, 3))

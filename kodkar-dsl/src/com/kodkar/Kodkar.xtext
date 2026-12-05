@@ -1,0 +1,109 @@
+grammar com.kodkar.Kodkar with org.eclipse.xtext.common.Terminals
+
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+generate kodkar "http://www.kodkar.dev/Kodkar"
+
+Program:
+    statements+=Statement*;
+
+Statement:
+    VariableDecl | =>Assignment | PrintStatement |
+    IfStatement | WhileLoop | ForLoop | FunctionDecl |
+    ReturnStatement | ExpressionStatement;
+
+ExpressionStatement:
+    expression=Expression;
+
+VariableDecl:
+    'manlo' name=ID '=' value=Expression;
+
+// Bare reassignment (`x = x + 1`) — produces a VariableDecl node so the
+// generator's existing reassignment-tracking logic applies uniformly.
+Assignment returns VariableDecl:
+    name=ID '=' value=Expression;
+
+PrintStatement:
+    'boldo' '(' value=Expression ')';
+
+IfStatement:
+    'yadi' '(' condition=Expression ')' '{' thenBlock+=Statement* '}'
+    (elseIfs+=ElseIfBlock)*
+    ('anyatha' '{' elseBlock+=Statement* '}')?;
+
+ElseIfBlock:
+    'nahito' '(' condition=Expression ')' '{' body+=Statement* '}';
+
+WhileLoop:
+    'jabtak' '(' condition=Expression ')' '{' body+=Statement* '}';
+
+ForLoop:
+    'chalao' name=ID '=' from=Expression
+    (('se' to=Expression) | ('jabtak' condition=Expression))
+    ('badha' step=Expression)? '{' body+=Statement* '}';
+
+FunctionDecl:
+    'kaam' name=ID '(' (params+=ID (',' params+=ID)*)? ')' '{' body+=Statement* '}';
+
+ReturnStatement:
+    'wapas' value=Expression;
+
+Expression:
+    OrExpression;
+
+OrExpression returns Expression:
+    AndExpression ({BinaryExpression.left=current} op='||' right=AndExpression)*;
+
+AndExpression returns Expression:
+    ComparisonExpression ({BinaryExpression.left=current} op='&&' right=ComparisonExpression)*;
+
+ComparisonExpression returns Expression:
+    AdditionExpression ({BinaryExpression.left=current} op=('==' | '!=' | '<' | '>' | '<=' | '>=') right=AdditionExpression)*;
+
+AdditionExpression returns Expression:
+    MultiplicationExpression ({BinaryExpression.left=current} op=('+' | '-') right=MultiplicationExpression)*;
+
+MultiplicationExpression returns Expression:
+    UnaryExpression ({BinaryExpression.left=current} op=('*' | '/' | '%') right=UnaryExpression)*;
+
+UnaryExpression returns Expression:
+    {UnaryExpression} op='!' operand=UnaryExpression |
+    {UnaryExpression} op='-' operand=UnaryExpression |
+    PrimaryExpression;
+
+PrimaryExpression returns Expression:
+    '(' Expression ')' |
+    InputExpression |
+    NumberParse |
+    BooleanLiteral |
+    NullLiteral |
+    NumberLiteral |
+    StringLiteral |
+    =>FunctionCall |
+    VariableRef;
+
+InputExpression:
+    'pucho' '(' prompt=Expression ')';
+
+// `num(expr)` — parses the argument (typically a pucho() string) as a number.
+// Returns the original value if it's already numeric.
+NumberParse:
+    'num' '(' value=Expression ')';
+
+FunctionCall:
+    name=ID '(' (args+=Expression (',' args+=Expression)*)? ')';
+
+BooleanLiteral:
+    value=('sach' | 'jhoot');
+
+NullLiteral:
+    {NullLiteral} 'khali';
+
+NumberLiteral:
+    value=INT;
+
+StringLiteral:
+    value=STRING;
+
+VariableRef:
+    name=ID;

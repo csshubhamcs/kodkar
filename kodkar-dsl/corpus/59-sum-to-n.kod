@@ -1,0 +1,10 @@
+kaam sumTo(n) {
+  manlo s = 0
+  chalao i = 1 se n {
+    s = s + i
+  }
+  wapas s
+}
+boldo(sumTo(5))
+boldo(sumTo(10))
+boldo(sumTo(100))

@@ -1,0 +1,10 @@
+manlo a = 5
+manlo b = 10
+manlo c = 15
+yadi (a > 0) {
+  yadi (b > 5) {
+    yadi (c > 10) {
+      boldo("teeno")
+    }
+  }
+}

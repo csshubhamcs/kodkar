@@ -1,0 +1,7 @@
+chalao i = 1 se 5 {
+  boldo(i)
+}
+
+chalao j = 0 se 20 badha 5 {
+  boldo(j)
+}

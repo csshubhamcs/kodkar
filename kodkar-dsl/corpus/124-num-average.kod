@@ -1,0 +1,10 @@
+manlo a = num(pucho("Pehla marks? "))
+manlo b = num(pucho("Doosra marks? "))
+manlo c = num(pucho("Teesra marks? "))
+manlo avg = (a + b + c) / 3
+boldo("Average: " + avg)
+yadi (avg >= 60) {
+  boldo("Pass")
+} anyatha {
+  boldo("Fail")
+}

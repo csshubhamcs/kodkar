@@ -1,0 +1,12 @@
+kaam check(n) {
+  yadi (n < 0) {
+    wapas "negative"
+  }
+  yadi (n == 0) {
+    wapas "zero"
+  }
+  wapas "positive"
+}
+boldo(check(-3))
+boldo(check(0))
+boldo(check(7))

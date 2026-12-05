@@ -1,0 +1,8 @@
+kaam evenodd(n) {
+  yadi (n % 2 == 0) {
+    wapas "even"
+  }
+  wapas "odd"
+}
+boldo(evenodd(4))
+boldo(evenodd(7))

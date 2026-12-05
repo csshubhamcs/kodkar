@@ -1,0 +1,4 @@
+manlo msg = "Hinglish rocks"
+boldo(msg)
+manlo msg2 = msg + "!"
+boldo(msg2)

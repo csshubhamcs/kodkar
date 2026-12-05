@@ -1,0 +1,16 @@
+kaam isPrime(n) {
+  yadi (n < 2) {
+    wapas jhoot
+  }
+  chalao i = 2 jabtak i * i <= n {
+    yadi (n % i == 0) {
+      wapas jhoot
+    }
+  }
+  wapas sach
+}
+chalao k = 2 se 20 {
+  yadi (isPrime(k)) {
+    boldo(k)
+  }
+}

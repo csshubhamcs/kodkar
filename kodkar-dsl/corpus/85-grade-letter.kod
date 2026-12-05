@@ -1,0 +1,20 @@
+kaam grade(m) {
+  yadi (m >= 90) {
+    wapas "A"
+  }
+  yadi (m >= 75) {
+    wapas "B"
+  }
+  yadi (m >= 60) {
+    wapas "C"
+  }
+  yadi (m >= 40) {
+    wapas "D"
+  }
+  wapas "F"
+}
+boldo(grade(95))
+boldo(grade(82))
+boldo(grade(67))
+boldo(grade(45))
+boldo(grade(20))

@@ -1,0 +1,14 @@
+kaam isArmstrong(n) {
+  manlo orig = n
+  manlo s = 0
+  jabtak (n > 0) {
+    manlo d = n % 10
+    s = s + d * d * d
+    n = (n - n % 10) / 10
+  }
+  wapas s == orig
+}
+boldo(isArmstrong(153))
+boldo(isArmstrong(370))
+boldo(isArmstrong(100))
+boldo(isArmstrong(9474))

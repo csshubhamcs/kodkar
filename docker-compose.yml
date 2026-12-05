@@ -1,0 +1,48 @@
+services:
+  kodkar-dsl:
+    build: ./kodkar-dsl
+    networks: [kodkar]
+    ports:
+      - "7070:7070"
+    restart: unless-stopped
+    healthcheck:
+      # wget, not curl: the runtime image installs only wget (kodkar-dsl/Dockerfile).
+      # A healthcheck that shells out to a missing binary never passes, and kodkar-ui
+      # waits on service_healthy -- so the whole stack would sit there forever.
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7070/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  kodkar-ui:
+    build:
+      context: ./kodkar-ui
+      args:
+        # Single-host compose can use internal service DNS for HTTP.
+        BACKEND_URL: http://kodkar-dsl:7070
+        # WebSockets resolve from the BROWSER, not the container — so use localhost
+        # (browser is on the host; host port 7070 maps to the backend container).
+        NEXT_PUBLIC_KODKAR_API_URL: ws://localhost:7070
+    networks: [kodkar]
+    ports:
+      - "7001:7001"
+    environment:
+      - BACKEND_URL=http://kodkar-dsl:7070
+    depends_on:
+      kodkar-dsl:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7001/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+# Both services sit on one explicit bridge network, so they resolve each other
+# by service name: the UI reaches the backend at http://kodkar-dsl:7070.
+networks:
+  kodkar:
+    name: kodkar
+    driver: bridge

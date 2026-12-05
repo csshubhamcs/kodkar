@@ -1,0 +1,11 @@
+manlo a = 0
+manlo b = 1
+manlo count = 10
+
+boldo("Fibonacci:")
+chalao i = 1 se count {
+  boldo(a)
+  manlo temp = a + b
+  a = b
+  b = temp
+}

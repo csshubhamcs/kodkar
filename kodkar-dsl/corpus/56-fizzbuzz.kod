@@ -1,0 +1,11 @@
+chalao i = 1 se 15 {
+  yadi (i % 15 == 0) {
+    boldo("FizzBuzz")
+  } nahito (i % 3 == 0) {
+    boldo("Fizz")
+  } nahito (i % 5 == 0) {
+    boldo("Buzz")
+  } anyatha {
+    boldo(i)
+  }
+}
