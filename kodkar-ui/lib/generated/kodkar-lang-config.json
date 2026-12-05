@@ -1,0 +1,275 @@
+{
+  "version": "1.1.0",
+  "keywords": {
+    "boldo": {
+      "order": 1,
+      "icon": "chat",
+      "tutorialId": "boldo",
+      "hover": {
+        "title": "boldo -- Print Output",
+        "description": "Screen par value dikhata hai. (Prints value to screen.)",
+        "syntax": "boldo(<value>)",
+        "example": "boldo(\"Namaste!\")\nboldo(42)"
+      },
+      "autocomplete": {
+        "label": "boldo",
+        "detail": "Print to output",
+        "insertText": "boldo(${1:value})",
+        "kind": "function"
+      }
+    },
+    "pucho": {
+      "order": 2,
+      "icon": "help",
+      "tutorialId": "pucho",
+      "hover": {
+        "title": "pucho -- Take Input",
+        "description": "User se input leta hai. (Takes input from user.) Returns a string -- use num() to parse numbers.",
+        "syntax": "pucho(\"prompt message\")",
+        "example": "manlo naam = pucho(\"Aapka naam?\")"
+      },
+      "autocomplete": {
+        "label": "pucho",
+        "detail": "Read user input",
+        "insertText": "pucho(${1:\"message\"})",
+        "kind": "function"
+      }
+    },
+    "num": {
+      "order": 3,
+      "icon": "numbers",
+      "tutorialId": "num",
+      "hover": {
+        "title": "num -- Parse Number",
+        "description": "String ko number me convert karta hai. pucho() ke sath use karo jab arithmetic karni ho. (Parses a value as a number -- use with pucho() for numeric input.)",
+        "syntax": "num(<value>)",
+        "example": "manlo a = num(pucho(\"Pehla number? \"))\nmanlo b = num(pucho(\"Doosra number? \"))\nboldo(a + b)"
+      },
+      "autocomplete": {
+        "label": "num",
+        "detail": "Parse as number",
+        "insertText": "num(${1:value})",
+        "kind": "function"
+      }
+    },
+    "manlo": {
+      "order": 4,
+      "icon": "key",
+      "tutorialId": "manlo",
+      "hover": {
+        "title": "manlo -- Variable Declaration",
+        "description": "Ek naya variable banata hai. (Creates a new variable.)",
+        "syntax": "manlo <naam> = <value>",
+        "example": "manlo x = 10\nmanlo naam = \"Dost\""
+      },
+      "autocomplete": {
+        "label": "manlo",
+        "detail": "Variable declaration",
+        "insertText": "manlo ${1:naam} = ${2:value}",
+        "kind": "keyword"
+      }
+    },
+    "sach": {
+      "order": 5,
+      "icon": "toggle_on",
+      "tutorialId": "literals",
+      "hover": {
+        "title": "sach -- Boolean True",
+        "description": "True value. (Sach = true.)"
+      },
+      "autocomplete": {
+        "label": "sach",
+        "detail": "Boolean true",
+        "insertText": "sach",
+        "kind": "value"
+      }
+    },
+    "jhoot": {
+      "order": 6,
+      "icon": "toggle_off",
+      "tutorialId": "literals",
+      "hover": {
+        "title": "jhoot -- Boolean False",
+        "description": "False value. (Jhoot = false.)"
+      },
+      "autocomplete": {
+        "label": "jhoot",
+        "detail": "Boolean false",
+        "insertText": "jhoot",
+        "kind": "value"
+      }
+    },
+    "khali": {
+      "order": 7,
+      "icon": "circle",
+      "tutorialId": "literals",
+      "hover": {
+        "title": "khali -- Null/Empty",
+        "description": "Empty ya null value. (Khali = null.)"
+      },
+      "autocomplete": {
+        "label": "khali",
+        "detail": "Null value",
+        "insertText": "khali",
+        "kind": "value"
+      }
+    },
+    "yadi": {
+      "order": 8,
+      "icon": "call_split",
+      "tutorialId": "yadi",
+      "hover": {
+        "title": "yadi -- If Condition",
+        "description": "Condition check karta hai. (Checks a condition.)",
+        "syntax": "yadi (condition) { ... } anyatha { ... }",
+        "example": "yadi (x > 5) {\n  boldo(\"Bada\")\n} anyatha {\n  boldo(\"Chhota\")\n}"
+      },
+      "autocomplete": {
+        "label": "yadi",
+        "detail": "If condition",
+        "insertText": "yadi (${1:condition}) {\n  ${2}\n}",
+        "kind": "keyword"
+      }
+    },
+    "nahito": {
+      "order": 9,
+      "icon": "alt_route",
+      "tutorialId": "yadi",
+      "hover": {
+        "title": "nahito -- Else If",
+        "description": "Aur ek condition check karta hai. (Checks another condition.)",
+        "syntax": "nahito (condition) { ... }",
+        "example": "yadi (x > 10) {\n  boldo(\"Bada\")\n} nahito (x > 5) {\n  boldo(\"Medium\")\n} anyatha {\n  boldo(\"Chhota\")\n}"
+      },
+      "autocomplete": {
+        "label": "nahito",
+        "detail": "Else if condition",
+        "insertText": "nahito (${1:condition}) {\n  ${2}\n}",
+        "kind": "keyword"
+      }
+    },
+    "anyatha": {
+      "order": 10,
+      "icon": "fork_right",
+      "tutorialId": "yadi",
+      "hover": {
+        "title": "anyatha -- Else Block",
+        "description": "Jab yadi condition jhoot ho tab chale. (Runs when yadi is false.)",
+        "syntax": "anyatha { ... }",
+        "example": "yadi (x > 5) {\n  boldo(\"Bada\")\n} anyatha {\n  boldo(\"Chhota\")\n}"
+      },
+      "autocomplete": {
+        "label": "anyatha",
+        "detail": "Else block",
+        "insertText": "anyatha {\n  ${1}\n}",
+        "kind": "keyword"
+      }
+    },
+    "jabtak": {
+      "order": 11,
+      "icon": "loop",
+      "tutorialId": "jabtak",
+      "hover": {
+        "title": "jabtak -- While Loop",
+        "description": "Jab tak condition sach hai, repeat karta hai. (Loops while condition is true.)",
+        "syntax": "jabtak (condition) { ... }",
+        "example": "manlo i = 0\njabtak (i < 5) {\n  boldo(i)\n  manlo i = i + 1\n}"
+      },
+      "autocomplete": {
+        "label": "jabtak",
+        "detail": "While loop",
+        "insertText": "jabtak (${1:condition}) {\n  ${2}\n}",
+        "kind": "keyword"
+      }
+    },
+    "chalao": {
+      "order": 12,
+      "icon": "replay",
+      "tutorialId": "chalao",
+      "hover": {
+        "title": "chalao -- For Loop",
+        "description": "Ek range ya condition par loop chalata hai. (Runs a loop over a range or while a condition is true.)",
+        "syntax": "chalao i = 1 se 10 { ... }\nchalao i = 1 se 10 badha 2 { ... }\nchalao i = 1 jabtak i <= n { ... }\nchalao i = 0 jabtak i < n badha 2 { ... }",
+        "example": "chalao i = 1 se 5 {\n  boldo(i)\n}\n\nmanlo n = 3\nchalao i = 1 jabtak i <= n {\n  boldo(i)\n}"
+      },
+      "autocomplete": {
+        "label": "chalao",
+        "detail": "For loop",
+        "insertText": "chalao ${1:i} = ${2:1} se ${3:10} {\n  ${4}\n}",
+        "kind": "keyword"
+      }
+    },
+    "se": {
+      "order": 13,
+      "icon": "arrow_range",
+      "tutorialId": "chalao",
+      "hover": {
+        "title": "se -- Range Keyword",
+        "description": "chalao loop mein range define karta hai. (Defines a range in a chalao loop.)",
+        "syntax": "chalao i = 1 se 10 { ... }"
+      },
+      "autocomplete": {
+        "label": "se",
+        "detail": "Range keyword (chalao)",
+        "insertText": "se",
+        "kind": "keyword"
+      }
+    },
+    "badha": {
+      "order": 14,
+      "icon": "stairs",
+      "tutorialId": "chalao",
+      "hover": {
+        "title": "badha -- Step Value",
+        "description": "chalao loop mein kitna badhana hai. (How much to increment in a chalao loop.)",
+        "syntax": "chalao i = 1 se 100 badha 5 { ... }",
+        "example": "chalao i = 0 se 50 badha 10 {\n  boldo(i)\n}"
+      },
+      "autocomplete": {
+        "label": "badha",
+        "detail": "Step value (chalao)",
+        "insertText": "badha ${1:1}",
+        "kind": "keyword"
+      }
+    },
+    "kaam": {
+      "order": 15,
+      "icon": "functions",
+      "tutorialId": "kaam",
+      "hover": {
+        "title": "kaam -- Function Declaration",
+        "description": "Ek naya function banata hai. (Creates a new function.)",
+        "syntax": "kaam <naam>(<params>) { ... }",
+        "example": "kaam jodo(a, b) {\n  wapas a + b\n}"
+      },
+      "autocomplete": {
+        "label": "kaam",
+        "detail": "Function declaration",
+        "insertText": "kaam ${1:naam}(${2:params}) {\n  ${3}\n}",
+        "kind": "keyword"
+      }
+    },
+    "wapas": {
+      "order": 16,
+      "icon": "keyboard_return",
+      "tutorialId": "kaam",
+      "hover": {
+        "title": "wapas -- Return Value",
+        "description": "Function se value return karta hai. (Returns value from function.)",
+        "syntax": "wapas <value>",
+        "example": "kaam double(x) {\n  wapas x * 2\n}"
+      },
+      "autocomplete": {
+        "label": "wapas",
+        "detail": "Return from function",
+        "insertText": "wapas ${1:value}",
+        "kind": "keyword"
+      }
+    }
+  },
+  "types": {
+    "number": { "hover": "Ek number value -- integer ya decimal" },
+    "string": { "hover": "Text value -- double quotes mein likho" },
+    "boolean": { "hover": "sach (true) ya jhoot (false)" }
+  }
+}

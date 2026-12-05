@@ -29,4 +29,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/lib/generated/
+# lib/generated/ is committed on purpose: the image build has no kodkar-dsl/ to regenerate it.
